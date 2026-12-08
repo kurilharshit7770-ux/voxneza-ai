@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoxNeza AI - Voice Generator</title>
+<title>VoxNeza AI - Voice Studio</title>
 
 <style>
 * {
@@ -24,6 +24,7 @@ header {
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid #252530;
+  gap: 10px;
 }
 
 .logo {
@@ -74,7 +75,7 @@ textarea {
   outline: none;
 }
 
-textarea:focus {
+textarea:focus, select:focus {
   border-color: #8b5cf6;
 }
 
@@ -104,174 +105,65 @@ button:hover {
   background: #7c3aed;
 }
 
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
 #status {
   margin-top: 15px;
   color: #a78bfa;
   text-align: center;
+  line-height: 1.5;
 }
 
-footer {
-  text-align: center;
-  padding: 30px;
-  color: #777;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="logo">VoxNeza AI 🎙️</div>
-  <div>Free AI Voice Generator</div>
-</header>
-
-<div class="hero">
-
-<h1>Turn Text Into Speech</h1>
-<p class="subtitle">
-Create voices for videos, stories and content.
-</p>
-
-<div class="panel">
-
-<label>Enter your text</label>
-
-<textarea id="text" placeholder="Type or paste your script here..."></textarea>
-
-<label>Select Voice</label>
-
-<select id="voice">
-<option value="en-US">English (US)</option>
-<option value="en-GB">English (UK)</option>
-<option value="hi-IN">Hindi (India)</option>
-</select>
-
-<label>Voice Speed</label>
-
-<select id="speed">
-<option value="0.8">Slow</option>
-<option value="1" selected>Normal</option>
-<option value="1.2">Fast</option>
-<option value="1.5">Very Fast</option>
-</select>
-
- <button onclick="generateVoice()">▶ Generate Voice</button>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoxNeza AI - Voice Generator</title>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-}
-
-body {
-  background: #0c0c12;
-  color: white;
-}
-
-header {
-  padding: 22px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #252530;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  color: #a78bfa;
-}
-
-.hero {
-  max-width: 900px;
-  margin: 55px auto;
+.audio-box {
+  display: none;
+  margin-top: 25px;
   padding: 20px;
-}
-
-h1 {
-  font-size: 38px;
-  margin-bottom: 12px;
-}
-
-.subtitle {
-  color: #a1a1aa;
-  margin-bottom: 35px;
-}
-
-.panel {
-  background: #171720;
-  border: 1px solid #2b2b38;
-  padding: 25px;
-  border-radius: 16px;
-}
-
-label {
-  display: block;
-  margin: 20px 0 10px;
-  color: #ddd;
-}
-
-textarea {
-  width: 100%;
-  height: 200px;
   background: #101017;
-  border: 1px solid #333340;
-  border-radius: 10px;
-  padding: 15px;
-  color: white;
-  font-size: 16px;
-  resize: vertical;
-  outline: none;
+  border: 1px solid #393044;
+  border-radius: 12px;
 }
 
-textarea:focus {
-  border-color: #8b5cf6;
+.audio-box h3 {
+  color: #c4b5fd;
+  margin-bottom: 15px;
 }
 
-select {
+audio {
   width: 100%;
-  padding: 14px;
-  background: #101017;
-  color: white;
-  border: 1px solid #333340;
-  border-radius: 9px;
+  margin: 10px 0;
 }
 
-button {
-  width: 100%;
-  margin-top: 22px;
-  padding: 15px;
-  border: none;
-  border-radius: 9px;
-  background: #8b5cf6;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
+.download-btn {
+  background: #16a34a;
 }
 
-button:hover {
-  background: #7c3aed;
-}
-
-#status {
-  margin-top: 15px;
-  color: #a78bfa;
-  text-align: center;
+.download-btn:hover {
+  background: #15803d;
 }
 
 footer {
   text-align: center;
   padding: 30px;
   color: #777;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 18px 5%;
+    flex-wrap: wrap;
+  }
+  .hero {
+    margin: 25px auto;
+  }
+  h1 {
+    font-size: 30px;
+  }
+  .panel {
+    padding: 18px;
+  }
 }
 </style>
 </head>
@@ -280,42 +172,60 @@ footer {
 
 <header>
   <div class="logo">VoxNeza AI 🎙️</div>
-  <div>Free AI Voice Generator</div>
+  <div>AI Voice Studio</div>
 </header>
 
 <div class="hero">
 
 <h1>Turn Text Into Speech</h1>
+
 <p class="subtitle">
-Create voices for videos, stories and content.
+Create natural AI voices and download your audio.
 </p>
 
 <div class="panel">
 
 <label>Enter your text</label>
 
-<textarea id="text" placeholder="Type or paste your script here..."></textarea>
+<textarea id="text"
+maxlength="5000"
+placeholder="Type or paste your script here..."></textarea>
 
-<label>Select Voice</label>
+<label>Select Voice Language</label>
 
 <select id="voice">
-<option value="en-US">English (US)</option>
-<option value="en-GB">English (UK)</option>
-<option value="hi-IN">Hindi (India)</option>
+  <option value="en-US">English (US)</option>
+  <option value="en-GB">English (UK)</option>
+  <option value="hi-IN">Hindi (India)</option>
 </select>
 
 <label>Voice Speed</label>
 
 <select id="speed">
-<option value="0.8">Slow</option>
-<option value="1" selected>Normal</option>
-<option value="1.2">Fast</option>
-<option value="1.5">Very Fast</option>
+  <option value="0.8">Slow</option>
+  <option value="1" selected>Normal</option>
+  <option value="1.2">Fast</option>
 </select>
 
- <button onclick="generateVoice()">▶ Generate Voice</button>
+<button id="generateBtn" onclick="generateVoice()">
+  ▶ Generate AI Voice
+</button>
 
-<p id="status"></p>
+<p id="status" role="status" aria-live="polite">
+Ready to generate your voice.
+</p>
+
+<div class="audio-box" id="audioSection">
+
+<h3>🎧 Your AI Voice is Ready!</h3>
+
+<audio id="audioPlayer" controls></audio>
+
+<button class="download-btn" onclick="downloadVoice()">
+  ⬇ Download MP3
+</button>
+
+</div>
 
 </div>
 </div>
@@ -325,94 +235,101 @@ VoxNeza AI © 2026 — AI Voice Studio
 </footer>
 
 <script>
-function generateVoice() {
+let generatedAudio = null;
+let audioUrl = null;
 
-  const text = document.getElementById("text").value;
+async function generateVoice() {
+
+  const text = document.getElementById("text").value.trim();
   const language = document.getElementById("voice").value;
-  const speed = document.getElementById("speed").value;
+  const speed = Number(document.getElementById("speed").value);
   const status = document.getElementById("status");
+  const button = document.getElementById("generateBtn");
 
-  if (!text.trim()) {
-    status.innerText = "Please enter your text first!";
+  if (!text) {
+    status.textContent = "Please enter your text first!";
     return;
   }
 
-  if (!("speechSynthesis" in window)) {
-    status.innerText = "Your browser does not support voice generation.";
+  if (text.length > 5000) {
+    status.textContent = "Maximum 5000 characters allowed.";
     return;
   }
 
-  window.speechSynthesis.cancel();
+  button.disabled = true;
+  button.textContent = "Generating AI Voice...";
+  status.textContent = "Please wait. AI is creating your voice...";
 
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = language;
-  speech.rate = Number(speed);
+  document.getElementById("audioSection").style.display = "none";
 
-  speech.onstart = () => {
-    status.innerText = "Voice is playing...";
-  };
+  try {
 
-  speech.onend = () => {
-    status.innerText = "Voice finished!";
-  };
+    const response = await fetch("/api/tts", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        text: text,
+        language: language,
+        speed: speed
+      })
+    });
 
-  speech.onerror = () => {
-    status.innerText = "Voice generation error.";
-  };
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({}));
+      throw new Error(error.error || "Voice generation failed.");
+    }
 
-  window.speechSynthesis.speak(speech);
+    generatedAudio = await response.blob();
+
+    if (audioUrl) {
+      URL.revokeObjectURL(audioUrl);
+    }
+
+    audioUrl = URL.createObjectURL(generatedAudio);
+
+    const player = document.getElementById("audioPlayer");
+    player.src = audioUrl;
+
+    document.getElementById("audioSection").style.display = "block";
+
+    status.textContent = "Your AI voice has been generated successfully!";
+
+    player.play().catch(() => {
+      status.textContent += " Press play to listen.";
+    });
+
+  } catch (error) {
+
+    status.textContent = "Error: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "▶ Generate AI Voice";
+
+  }
 }
-</script>
 
-</body>
-</html>
+function downloadVoice() {
 
-<p id="status"></p>
-
-</div>
-</div>
-
-<footer>
-VoxNeza AI © 2026 — AI Voice Studio
-</footer>
-
-<script>
-function generateVoice() {
-
-  const text = document.getElementById("text").value;
-  const language = document.getElementById("voice").value;
-  const speed = document.getElementById("speed").value;
-  const status = document.getElementById("status");
-
-  if (!text.trim()) {
-    status.innerText = "Please enter your text first!";
+  if (!generatedAudio) {
+    alert("Please generate your voice first!");
     return;
   }
 
-  if (!("speechSynthesis" in window)) {
-    status.innerText = "Your browser does not support voice generation.";
-    return;
-  }
+  const url = URL.createObjectURL(generatedAudio);
+  const link = document.createElement("a");
 
-  window.speechSynthesis.cancel();
+  link.href = url;
+  link.download = "voxneza-ai-voice.mp3";
 
-  const speech = new SpeechSynthesisUtterance(text);
-  speech.lang = language;
-  speech.rate = Number(speed);
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
 
-  speech.onstart = () => {
-    status.innerText = "Voice is playing...";
-  };
-
-  speech.onend = () => {
-    status.innerText = "Voice finished!";
-  };
-
-  speech.onerror = () => {
-    status.innerText = "Voice generation error.";
-  };
-
-  window.speechSynthesis.speak(speech);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 </script>
 
